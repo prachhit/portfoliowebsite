@@ -4166,6 +4166,31 @@ body {
     radial-gradient(circle, var(--halftone-two) 0 .85px, transparent 1.45px);
   background-position: 0 0, 7px 8px;
   background-size: 15px 15px, 19px 19px;
+  animation: hero-dots-drift 36s linear infinite;
+}
+
+.hero-halftone::after {
+  position: absolute;
+  inset: -12%;
+  content: "";
+  opacity: .45;
+  background:
+    radial-gradient(ellipse at 30% 30%, var(--halftone-one), transparent 38%),
+    radial-gradient(ellipse at 70% 70%, var(--halftone-two), transparent 42%);
+  filter: blur(32px);
+  animation: hero-glow-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes hero-dots-drift {
+  to {
+    background-position: 30px 30px, 45px 46px;
+  }
+}
+
+@keyframes hero-glow-drift {
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
 }
 
 :root[data-theme="crystal"] .hero-halftone {
